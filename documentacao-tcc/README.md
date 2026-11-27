@@ -1,8 +1,11 @@
 # Materiais para atualizar o TCC do SYNC
 
-O texto principal está em [`TCC_ATUALIZACAO_SEGURANCA_WEB.md`](../TCC_ATUALIZACAO_SEGURANCA_WEB.md). Ele reúne o diagnóstico externo, a implementação, os resultados dos testes do projeto, as limitações e um texto-base para redação acadêmica.
+**Atualização funcional:** 26/11/2026. Começar pela [base vigente do TCC](../docs/RESUMO_PARA_TCC.md), [requisitos implementados](../IMPLEMENTACOES_REQUISITOS.md), [42 tópicos](../PLANO_CORRECOES_42_TOPICOS.md) e [melhorias futuras](../MELHORIAS_FUTURAS.md). Esta pasta também contém material histórico específico de segurança.
 
-A [versão PDF com a figura incorporada](TCC_ATUALIZACAO_SEGURANCA_WEB.pdf) permite encaminhar um único arquivo à pessoa responsável ou à IA. Ela reproduz o texto principal para leitura; o Markdown permanece como fonte editável.
+
+O texto principal **do material histórico de segurança** está em [`TCC_ATUALIZACAO_SEGURANCA_WEB.md`](../TCC_ATUALIZACAO_SEGURANCA_WEB.md). Ele reúne o diagnóstico externo, a implementação, os resultados dos testes da intervenção e um texto-base para essa parte do trabalho. A situação funcional atual está na base de 26/11 indicada acima.
+
+A **versão histórica de 16/11/2026** em [PDF com a figura incorporada](TCC_ATUALIZACAO_SEGURANCA_WEB.pdf) permite encaminhar um único arquivo à pessoa responsável ou à IA. Ela preserva o texto da avaliação de segurança daquela data; não inclui a atualização funcional de 26/11. O Markdown e a base vigente do TCC são as fontes editáveis atuais.
 
 ## Figura incluída
 

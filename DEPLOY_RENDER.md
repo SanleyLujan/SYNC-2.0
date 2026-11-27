@@ -11,4 +11,4 @@ documentação canônica:
 Não adicione instruções de infraestrutura neste arquivo; atualize apenas
 `DOCUMENTACAO.md` para evitar configurações divergentes.
 
-**Última revisão:** 11/09/2026
+**Última revisão:** 26/11/2026

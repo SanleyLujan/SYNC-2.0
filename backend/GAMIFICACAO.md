@@ -1,8 +1,8 @@
 # Gamificação v1 — regras e implantação
 
-**Implementação inicial:** 08/09/2026 · **Revisão documental:** 11/09/2026 · **Código-base:** `ba0ea43`.
+**Implementação inicial:** 08/09/2026 · **Revisão documental:** 26/11/2026 · **Base:** `890e867` e árvore local revisada.
 
-Referências: [documentação principal](../DOCUMENTACAO.md#gamificacao) e [plano dos 42 tópicos](../PLANO_CORRECOES_42_TOPICOS.md). Itens 25–30 continuam amarelos, conforme configuração/migrations e validação no ambiente.
+Referências: [documentação principal](../DOCUMENTACAO.md#gamificacao) e [plano dos 42 tópicos](../PLANO_CORRECOES_42_TOPICOS.md). Os itens 25–30 estão atendidos no escopo atual, conforme código e confirmação de funcionamento prático pelo responsável em 26/11/2026. Ampliações ficam no [plano de melhorias](../MELHORIAS_FUTURAS.md).
 
 Implementa itens 26, 27 e 30 do plano na raiz. Não altera o nível esportivo declarado (`beginner`/`intermediate`/`advanced`): nível de XP é separado.
 
@@ -14,7 +14,7 @@ Implementa itens 26, 27 e 30 do plano na raiz. Não altera o nível esportivo de
 - Catálogo de 45 objetivos, seleção estável por UUID/dia e esportes; de uma a três missões, com objetivo universal. A mesma atividade pode avançar mais de uma missão. A seleção do dia fica congelada no ledger: alterar o perfil não sorteia de novo.
 - Somente atividades concluídas iniciadas após a ativação da regra contam. Tempo limitado pelo intervalo real e pausas. Atividades sobrepostas não recebem crédito duplo. Caminhada/corrida/trilha/ciclismo precisam de distância plausível; velocidades médias impossíveis são rejeitadas para recompensa. GPS falso e cronômetro ligado sem exercício não podem ser eliminados totalmente em web apps.
 - Desafios: matches sem bloqueio, aceite explícito, até 3 convites/desafios ativos por pessoa, duração 5/10/15 min ou caminhada/corrida/trilha 0,5/1/1,5/2 km ou ciclismo 1/2/3 km. Prazo 1/3/7 dias a partir do convite. Cada pessoa cumpre o seu objetivo; sem vencedor por rapidez. Só contam atividades iniciadas após o aceite e terminadas antes do prazo. Expiração não retira o XP já ganho por quem cumpriu.
-- Conquistas continuam sendo medalhas (item 25 ampliado no código, ainda pendente de validação operacional), sem prometer novo XP à parte do teto. O saldo legado previamente mostrado pela API de conquistas é preservado uma vez, pelo maior entre esse saldo e `users.totalXP`. Estimativas locais antigas por estatísticas não eram saldo persistido e não são convertidas.
+- Conquistas continuam sendo medalhas (item 25 implementado no escopo atual), sem prometer novo XP à parte do teto. O saldo legado previamente mostrado pela API de conquistas é preservado uma vez, pelo maior entre esse saldo e `users.totalXP`. Estimativas locais antigas por estatísticas não eram saldo persistido e não são convertidas.
 
 ## Implantação / instalação do zero
 
@@ -27,12 +27,12 @@ Sem nova chave ou serviço pago. A tabela nova tem RLS habilitado sem políticas
 ## Segurança e testes
 
 - API autenticada, DTOs com whitelist e rejeição de campos extras, UUIDs e metas validados, rate limit, proibição de conclusão manual e seleção mínima dos dados do outro participante (id/nome/avatar).
-- Transação com lock PostgreSQL por usuário, chave única `(user_id,source)`, crédito zero registrado mesmo no teto, uma fonte única para recuperar reenvios sem duplicação. Ledger só contém totais e horários, não rotas/CPF/documentos. Exclusão definitiva do usuário remove ledger por FK CASCADE.
-- Limite diário é regra de incentivo, não prescrição de exercício. Não há garantia de 100% de segurança, nem prova de atividade física humana. Auditoria/pentest do site inteiro e teste de campo continuam pendentes (item 42).
+- Transação com lock PostgreSQL por usuário, chave única `(user_id,source)`, crédito zero registrado mesmo no teto, uma fonte única para recuperar reenvios sem duplicação. Ledger só contém totais e horários, não rotas/CPF/documentos. Desativação preserva o ledger e os registros conforme a política de retenção. A FK CASCADE descreve o efeito de uma eventual exclusão física, que não é a ação normal de desativação.
+- Limite diário é regra de incentivo, não prescrição de exercício. Não há garantia de 100% de segurança, nem prova de atividade física humana. Auditoria independente, maior cobertura de campo e carga multiprocesso são evoluções de qualidade (item 42).
 - Testes Jest: `node node_modules/jest/bin/jest.js --runInBand` no backend e mobile. TypeScript e builds também devem passar.
 - Integração isolada PostgreSQL/WASM: instalar `@electric-sql/pglite` numa pasta temporária e rodar `node -r ts-node/register scripts/check-gamification.cjs <caminho-absoluto-do-pacote-pglite>`. O script não lê `.env` e não acessa bancos remotos; usa tabelas representativas, testa a migration real duas vezes, apuração/transações, cap/retry, aceite/conclusão/expiração, terceiros/bloqueios, preservação de XP e RLS. Também carrega os metadados reais das entidades. Como PGlite só tem uma conexão, isso não substitui carga concorrente multi-processo em PostgreSQL de staging.
 
-## Verificação manual pós-deploy
+## Roteiro de regressão para futuras releases
 
 1. Abrir Perfil: conferir XP/nível e missões; sair/entrar e alterar tema não devem mudar o sorteio.
 2. Registrar atividade curta compatível, finalizar e reabrir o perfil. Verificar tempo sem pausas, progresso e XP. Recarregar não pode creditar de novo.

@@ -1,5 +1,8 @@
 # Ativar login Google na web
 
+**Revisão:** 26/11/2026. Login Google web integrado e incluído na [matriz atual](IMPLEMENTACOES_REQUISITOS.md). As etapas abaixo são o procedimento para configurar/publicar em um ambiente; não significam ausência do fluxo na versão em uso.
+
+
 Implementação: botão oficial Google Identity Services na tela de login web; validação de assinatura, emissor, público e validade pela biblioteca google-auth-library. Android/iOS não estão habilitados por este cliente web.
 
 ## 1. Publicar o código

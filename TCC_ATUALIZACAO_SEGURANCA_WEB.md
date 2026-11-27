@@ -1,5 +1,8 @@
 # SYNC — material para atualizar a documentação do TCC: segurança web
 
+> **Escopo deste material: segurança e evidências históricas de novembro.** Para atualizar requisitos, implementação e trabalhos futuros, iniciar pela [base vigente do TCC de 26/11/2026](docs/RESUMO_PARA_TCC.md) e pela [matriz funcional](IMPLEMENTACOES_REQUISITOS.md). O responsável confirmou funcionamento prático dos recursos disponíveis; isso não altera datas, achados ou cobertura dos scans abaixo. Não transportar as pendências desta avaliação histórica para o estado funcional atual.
+
+
 **Projeto:** SYNC-2.0 — aplicação social esportiva com recursos de geolocalização.
 
 **Implementação e testes de referência:** 9 de novembro de 2026.

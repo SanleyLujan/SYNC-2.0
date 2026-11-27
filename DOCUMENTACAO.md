@@ -2,23 +2,26 @@
 
 **Autor:** Sanley Lujan
 
-**Revisão documental:** 11/09/2026
+**Revisão documental:** 26/11/2026
 
-**Código-base inspecionado:** `ba0ea43`, antes desta atualização documental.
+**Código-base inspecionado:** `890e867` e árvore local revisada. O responsável confirmou em 26/11/2026 o funcionamento prático das funcionalidades disponíveis no app.
 
 **Plataforma entregue neste escopo:** web/PWA. Existem código e configurações Android/iOS; não há comprovação nesta revisão de publicação/homologação de aplicativos nativos.
 
 ## Como usar
 
-Esta referência foi revisada contra código e configurações versionados. Não é certificado de funcionamento em produção, segurança, disponibilidade ou conformidade legal.
+Esta referência descreve a implementação atual web/PWA. A situação funcional considera a confirmação de uso do responsável em 26/11/2026 e a conferência do código. A revisão documental não corresponde a uma nova rodada manual autenticada em produção.
 
-- [Plano dos 42 tópicos](PLANO_CORRECOES_42_TOPICOS.md): referência de pendências, decisões e critérios de aceitação.
-- [Inventário técnico](docs/INVENTARIO_TECNICO.md): rotas, telas, registros de navegação, migrations e contagens.
-- [Modelo de dados](docs/MODELO_DADOS.md): todas as classes TypeORM, campos, tipos e associações.
-- [Guia do TCC](docs/GUIA_TCC.md): materiais e rastreabilidade para telas, casos de uso, diagramas e burndown.
+- [Requisitos implementados](IMPLEMENTACOES_REQUISITOS.md): funcionalidades disponíveis, atores, comportamento e código.
+- [Acompanhamento dos 42 tópicos](PLANO_CORRECOES_42_TOPICOS.md): estado vigente de cada tópico e decisões de escopo.
+- [Melhorias futuras](MELHORIAS_FUTURAS.md): ampliações de produto e engenharia.
+- [Inventário técnico](docs/INVENTARIO_TECNICO.md): rotas, telas, navegação, migrations e contagens.
+- [Modelo de dados](docs/MODELO_DADOS.md): classes TypeORM, campos, tipos e associações.
+- [Guia do TCC](docs/GUIA_TCC.md): requisitos acadêmicos, telas, casos de uso, diagramas e burndown.
 - [Gamificação](backend/GAMIFICACAO.md): regras de missões, XP, níveis e desafios.
+- [Validação de 26/11/2026](docs/VALIDACAO_DOCUMENTAL_2026-11-26.md): evidências e verificações desta atualização.
 
-**Código implementado, teste aprovado, deploy concluído e validação no aparelho são evidências diferentes.** Não tratar existência de arquivo, campo de banco ou endpoint como prova de uma funcionalidade completa.
+Documentos históricos de segurança e de planejamento preservam suas datas. Melhorias de robustez e testes adicionais não reclassificam os fluxos atuais como funcionalidades ausentes.
 
 ## Índice
 
@@ -45,7 +48,7 @@ Esta referência foi revisada contra código e configurações versionados. Não
 
 O SYNC é um aplicativo social esportivo para registrar atividades, encontrar pessoas com interesses esportivos, organizar eventos e acompanhar progresso. A interface tem sete abas: **Feed, Descobrir, Mapa, Treinar, Grupos, Chat e Perfil**.
 
-Reúne cadastro/confirmação de email, perfil, descoberta/match, feed, atividades, localização, eventos, grupos, notificações internas e gamificação. Há painel administrativo para denúncias e análise manual de identidade. Várias funções ainda dependem de testes físicos, infraestrutura ou complementação.
+Reúne cadastro/confirmação de email, perfil, descoberta/match, feed, atividades, localização, eventos, grupos, notificações internas e gamificação. Há painel administrativo para denúncias e análise manual de identidade. Os fluxos disponíveis estão implementados e em uso no escopo descrito pela matriz funcional.
 
 Não apresentar como entregues: pagamento real/Premium, sensor Bluetooth, coach de áudio, tracking contínuo com PWA suspenso, Web Push com app fechado, IA generativa, navegação curva a curva ou armazenamento permanente de todas as mídias.
 
@@ -97,9 +100,9 @@ Fontes: [frontend](mobile/package.json), [backend](backend/package.json), [CI](.
 
 ### 2.3 Composição do código
 
-Na base inspecionada: **377 arquivos TS/TSX entre 389 arquivos de código**, 96,9% por quantidade e 98,2% por bytes. Inclui testes/scripts; exclui documentos, imagens, JSON, lockfiles, dependências e builds. GitHub pode usar outro critério.
+Na base inspecionada, **427 de 448 arquivos de código em backend/mobile são TypeScript/TSX (95,3%)**, correspondendo a **94,3% dos bytes**. Inclui testes/scripts/SQL versionados e exclui dependências, builds, documentos e JSON. Não reproduz a metodologia do GitHub Linguist.
 
-Há **59 arquivos de telas, 40 classes TypeORM, 16 migrations e 33 arquivos de testes**. Existem 26 controllers no código; 25 são alcançados pela configuração de módulos, contendo 171 decorators HTTP. Arquivo, rota registrada e funcionalidade validada são contagens diferentes: ver [inventário](docs/INVENTARIO_TECNICO.md).
+Há **59 arquivos de telas, 73 registros de navegação, 40 classes TypeORM, 18 migrations e 53 arquivos de testes**. Foram identificados **28 controllers**, dos quais **27 montados**, com **174 decorators HTTP**. Controllers declarados dentro de arquivos de módulo também foram contados. Rotas, arquivos e casos de uso são unidades distintas. O [inventário](docs/INVENTARIO_TECNICO.md) pode ser regenerado por script.
 
 ### 2.4 Estrutura
 
@@ -120,62 +123,27 @@ Há **59 arquivos de telas, 40 classes TypeORM, 16 migrations e 33 arquivos de t
 
 ## 3. Estado funcional e os 42 tópicos
 
-O [plano](PLANO_CORRECOES_42_TOPICOS.md) mantém a numeração oficial. Esta revisão documental **não promove itens de cor nem implementa pendências**.
+A situação vigente é **funcionalidades disponíveis implementadas e em uso**, conforme confirmação do responsável em 26/11/2026 e inspeção do código. A [matriz funcional](IMPLEMENTACOES_REQUISITOS.md) descreve 36 comportamentos com rastreabilidade.
 
-| Cor | Quantidade | Significado |
+| Estado dos tópicos | Quantidade | Significado |
 |---|---:|---|
-| 🟢 | 11 | Resolvido no código/validação registrada; ainda sujeito a regressão operacional |
-| 🟡 | 25 | Parcial ou condicionado a configuração, migration, deploy e/ou teste |
-| 🔴 | 0 | Nenhum item vermelho na matriz vigente; não significa ausência de bugs ou promessas a revisar |
-| ⚪ | 0 | Nenhum nessa classificação |
-| ⚫ | 4 | Removido/oculto por decisão |
-| 🔵 | 2 | Adiado conscientemente |
+| 🟢 Atendido no escopo atual | 34 | Recurso ou controle disponível no comportamento definido |
+| 🔵 Evolução de infraestrutura | 1 | Persistência durável de parte das mídias comuns, item 8 |
+| ⚫ Fora do escopo ativo | 7 | Itens 4, 5, 15, 16, 21, 34 e 37: pagamento/Premium, BLE, coach de áudio, Web Push externo, insights sem entrada ativa e stories |
 
-### 3.1 Amarelos implementados no escopo atual, mais próximos da validação
+O [acompanhamento](PLANO_CORRECOES_42_TOPICOS.md) conserva a numeração 1–42 e substitui a classificação antiga de 11 resolvidos/25 ou 26 parciais. Os tópicos não são a numeração RF01–RF40 do artigo.
 
-| Itens | Implementação existente | Falta confirmar |
-|---|---|---|
-| 9 | Live com token, reconexão, revogação e reconciliação REST | Duas redes/aparelhos, perda de sinal, restart e fim |
-| 25 | Regras de conquistas e desbloqueio idempotente | Regras no celular após migration; oito regras não confiáveis fora do catálogo novo |
-| 26 | Missões por conta/dia | Renovação, modalidades, progresso e recompensa única |
-| 27 | XP unificado e teto diário | Concorrência e consistência entre telas/sessões |
-| 28 | Territórios por percurso concluído e opt-in | Campo, reenvios e virada mensal |
-| 29 | Segmentos por percurso e tempos calculados | Percurso contínuo real, limites e rankings |
-| 30 | Desafios com aceite e limites | Convite, aceite, prazo e recompensa nas duas contas |
-| 31 | Academias cadastradas no OSM | Cobertura, carregamento, falha e uso no celular |
-| 32 | Rota planejada persistida no treino | Reabrir, esporte, GPS ausente/desvio e CSP; não é navegação curva a curva |
-| 35 | Seguir separado de curtir/match | Desfazer, bloqueios, interesse pendente e ranking |
-| 38 | Estatísticas agregadas/contrato versionado | Conta vazia, histórico longo, unidades e modalidades |
+### 3.1 Funcionalidades implementadas
 
-Não declarar “100% prontos” sem confirmar backend/frontend/migrations e exercitar os cenários.
+Autenticação por email/senha e Google web; confirmação/recuperação de acesso; sessão/onboarding; perfil e galeria; descoberta, decisões de interesse, match, follow e bloqueios; feed/comentários; chat com presença/TTL; mapa/academias/clima/rota; registro, metas, pausas, recuperação PWA, histórico/GPX e live; estatísticas/recordes; missões/XP/conquistas/desafios/rankings/territórios/segmentos; grupos com solicitação privada; eventos com contagem; notificações internas; tema/acessibilidade; calendário de treino; identidade manual/moderação e suporte.
 
-### 3.2 Configuração sensível e teste operacional
+### 3.2 Condições de uso
 
-**1 e 23 — identidade/administração:** confirmar migrations, bucket privado, variáveis apenas no backend, permissão ADM e análise com imagens fictícias. Não coletar documentos reais para testar instalação não revisada.
+Permissão de localização, conectividade, match, conta administrativa, serviços de mapa/email e storage privado são condições dos respectivos fluxos. Em instalação nova, devem ser configurados conforme a seção de operação. Requisitos de configuração não significam ausência da implementação atual.
 
-### 3.3 Amarelos com implementação/decisão ainda necessária
+### 3.3 Evoluções
 
-| Item | Pendência |
-|---:|---|
-| 7 | Revogação de sockets já abertos; validar sessão entre abas/aparelhos |
-| 12 | Sincronização durável de pausas offline e calibração em campo |
-| 21 | Web Push completo não implementado; aviso de indisponibilidade fora do app |
-| 24 | Presença, confirmação de entrega e fila durável de chat/mídia |
-| 33 | Calendário de treino sem conclusão vinculada/adaptação |
-| 34 | “IA Coach” usa heurísticas; renomear ou integrar IA real |
-| 36 | Reciclagem de descartes e consequência própria do Super Like |
-| 37 | Integração de entrada das telas de stories, upload/player, likes e limpeza |
-| 39 | Convites e transferência segura de administração do grupo |
-| 40 | Lotação atômica e completar lembretes/deep links |
-| 41 | Tema, contraste, leitor de tela e recuperação de erros em todas as telas |
-| 42 | E2E, revisão de segurança/dependências, staging, backup/restore e monitoramento |
-
-### 3.4 Demais estados
-
-- 🟢 **2, 3, 6, 10, 11, 14, 17, 18, 19, 20 e 22:** proteção de rotas/atividades e salas, recuperação de senha, GPS/cronômetro, metas/métricas/recordes, mensagens, preferências e descrição do Safety Center. Critérios e evidências no plano.
-- ⚫ **4, 5, 15 e 16:** Stripe/Premium, sensor Bluetooth e coach de áudio não devem ser descritos como entregues.
-- 🔵 **8:** parte das mídias permanece em disco efêmero no arranjo atual de hospedagem.
-- 🟡 **13:** registro PWA com recuperação local e retomada do GPS implementados em 26/10/2026. Aproveita fixes entregues em segundo plano; tela bloqueada/suspensão ainda podem interromper a rota. Falta validação em celulares reais.
+Sincronizar/adaptar planos, ampliar convites e transferência de administração, fortalecer reservas concorrentes de eventos, idempotência do chat, storage durável, auditorias e staging são [melhorias futuras](MELHORIAS_FUTURAS.md). O comportamento atual e o objetivo de cada melhoria estão separados nesse documento.
 
 <a id="telas"></a>
 
@@ -189,9 +157,9 @@ A raiz consulta sessão/onboarding. Sem sessão: autenticação; com sessão e o
 | Onboarding | Esportes, nível, objetivos, interesses, disponibilidade, localização e fotos | Nível esportivo declarado diferente de nível por XP |
 | Feed/Descobrir | Publicações, comentários, busca, perfis, interesse e matches | Privacidade, bloqueios e visibilidade |
 | Mapa | Eventos, academias, filtros, localização, rota e territórios | Permissão GPS e serviços externos |
-| Treinar | Preparação, treino, pausas, resumo e histórico | Web em primeiro plano; unidades por modalidade |
-| Perfil | Edição, recordes, conquistas, estatísticas, ranking e desafios | Recursos amarelos condicionados |
-| Grupos/Eventos | Criação, participação, membros e detalhes | Convites/admin e lotação parciais |
+| Treinar | Preparação, treino, pausas, recuperação local, resumo e histórico | Captura conforme GPS entregue pelo navegador; unidades por modalidade |
+| Perfil | Edição, recordes, conquistas, estatísticas, ranking, desafios e plano de treino | Regras próprias de cada recurso |
+| Grupos/Eventos | Criação, participação, aprovação privada, membros e detalhes | Administrador/organizador controla ações restritas |
 | Chat | Lista e conversa entre matches | Não prometer entrega offline/presença perfeita |
 | Configurações | Tema, notificações, segurança, acessibilidade, identidade e suporte | ADM autorizado também no backend |
 
@@ -199,7 +167,7 @@ Eventos (26/10/2026): mapa, detalhe e “Meus eventos” recebem `participantCou
 
 O [inventário](docs/INVENTARIO_TECNICO.md#telas-e-pontos-de-entrada) relaciona cada arquivo e entrada. Live, confirmação legada e redefinição de senha são ramos diretos no App.tsx por links/tokens.
 
-A revisão estática encontrou **CreateStoryScreen.tsx e StoryViewerScreen.tsx sem importação/registro de entrada no fluxo atual**. É pendência de integração do item 37, não uma entrega completa apenas pela existência de telas/API.
+**CreateStoryScreen.tsx e StoryViewerScreen.tsx não têm entrada na navegação ativa.** Stories são código preservado fora do escopo entregue. O componente IACoachCard também não está montado; sua API usa regras determinísticas.
 
 <a id="dados"></a>
 
@@ -253,7 +221,7 @@ JWT não substitui verificação de dono, participante, bloqueio ou ADM. Live p�
 
 **Socket.IO**, sem prefixo /api:
 
-- **/chat:** recebe joinChat, sendMessage, markRead, typing e reactMessage; emite mensagens, leitura, digitação e reações. Presença/ack/outbox completos continuam parciais.
+- **/chat:** recebe presenceHeartbeat, leaveChat, joinChat, sendMessage, markRead, typing e reactMessage. Emite mensagens, leitura, digitação e reações; a presença usa heartbeat em primeiro plano e TTL de 45 segundos, consultada por REST apenas entre matches válidos sem bloqueio. Há fallback HTTP e fila local de texto. Confirmação idempotente ponta a ponta é evolução.
 - **/tracking:** recebe joinActivity, point e finishActivity. Atleta escreve com autenticação; observador precisa do token de live válido. Persistência de buffers e reconciliação REST ajudam em desconexões.
 - Revogação HTTP não equivale à revogação imediata de todos os sockets já abertos.
 
@@ -269,13 +237,13 @@ Cadastro valida dados, confirmação/força da senha e CPF. Senha: bcrypt com 12
 
 Confirmação: código de seis dígitos, validade de dez minutos, limite de tentativas/reenvio. Fluxo por token legado também existe. Email via Resend/HTTPS quando configurado, com alternativa SMTP; testar entrega/remetente no ambiente.
 
-Recuperação: link válido por uma hora. O usuário confirmou recuperação e retorno à conta em 08/09/2026; reuso, expiração e outros aparelhos ainda precisam de cenários próprios.
+Recuperação: link válido por uma hora; redefinição e retorno à conta implementados e confirmados em uso. Cenários de expiração/reuso fazem parte da regressão de manutenção.
 
 Pares novos: **access de 15 minutos e refresh de sete dias**, durações explícitas do serviço, não substituídas pelo JWT_EXPIRATION legado. Tokens novos têm sid; rotação/reuso/revogação são transacionais. Web Locks, quando disponível, coordena abas; resposta atrasada não deve restaurar logout.
 
 No nativo, tokens passam por Expo SecureStore. **No web, o adaptador usa localStorage**, sujeito a XSS. Não documentar Keychain como proteção universal do PWA.
 
-Existe endpoint de troca de token Google dependente de GOOGLE_CLIENT_ID/GOOGLE_CLIENT_IDS. A revisão não confirmou fluxo Google ativo na interface; existência da rota não basta.
+**Login Google web integrado:** LoginScreen renderiza GoogleSignInButton.web quando EXPO_PUBLIC_GOOGLE_CLIENT_ID está configurado. O botão roda em /google-signin.html, envia a credencial ao documento pai por postMessage com origem/janela conferidas, e a API POST /api/auth/google valida o ID token por google-auth-library. GOOGLE_CLIENT_ID/GOOGLE_CLIENT_IDS definem as audiências aceitas. Contas novas/com associação automática seguem as regras Gmail/Workspace; emails de terceiros não são vinculados automaticamente. [Configuração e associação](GOOGLE_LOGIN_DEPLOY.md).
 
 ### 7.2 Administração
 
@@ -360,11 +328,11 @@ Plausibilidade não prova exercício humano nem elimina fraude GPS. Teto de XP �
 
 Fonte visual: [colors.ts](mobile/src/theme/colors.ts). Escuro: primária azul, fundo/superfícies escuros; claro: primária coral e superfícies claras. Esta revisão não altera cores/layout.
 
-Preferência é mantida localmente e no perfil pelos fluxos existentes. Nem todas as telas foram auditadas para contraste, tokens, leitor de tela e falhas: item 41 amarelo.
+Preferência é mantida localmente e no perfil. Telas sociais, navegação, mapas e recordes receberam revisões de tema/contraste. A central de acessibilidade oferece os controles implementados; ampliar auditoria de leitor de tela e contraste é manutenção contínua, sem certificação global nesta revisão.
 
 Expo exporta a web; postbuild copia public e injeta metadados. Conferir ícones PWA/nativos, manifesto e HTML em conjunto. Launcher pode manter ícone antigo até atualização/reinstalação. Cor da barra/manifesto não é o tema dinâmico de todas as telas.
 
-Service worker: **sync-v7-privacy-20260908**.
+Service worker: **sync-v8-csp-20261109**.
 
 - Navegação: rede primeiro e fallback de shell.
 - Assets e parte das imagens/tiles: cache.
@@ -372,7 +340,7 @@ Service worker: **sync-v7-privacy-20260908**.
 - Shell offline não torna as funções autenticadas totalmente offline.
 - Handlers push/click existem, **mas subscription/VAPID/envio Web Push não foram implementados**. No web, consultar o sino no app.
 
-Há configuração Vercel na raiz e em mobile, não idênticas. Conferir Root Directory para saber qual vale: headers/deep links de um arquivo não garantem que ele seja o aplicado.
+Os dois vercel.json têm políticas de segurança sincronizadas, verificadas por mobile/scripts/sync-security-config.cjs --check. O build web executa essa checagem. Conferir Root Directory, deep links e artefatos na publicação.
 
 <a id="seguranca"></a>
 
@@ -382,22 +350,25 @@ Há configuração Vercel na raiz e em mobile, não idênticas. Conferir Root Di
 
 Hash de senha; rotação de refresh/revogação HTTP; guards e checagens de dono/match/bloqueio/ADM; DTOs com whitelist; rate limits; Helmet e CORS explícito; privacidade de rotas; opt-in competitivo; identidade privada reencodada; auditoria; migrations RLS/revogação de privilégios; desativação com retenção de registros inativos (sem purga automática; ver [ajustes de 28/09/2026](backend/sql/README.md)).
 
-### Limitações que não podem ser omitidas
+### Segurança web atual
 
-1. Não há garantia absoluta de segurança nem pentest completo registrado nesta revisão.
-2. Tokens web em localStorage ficam expostos em caso de XSS. CSP ainda admite inline; não afirmar que scripts inline são proibidos.
-3. TLS PostgreSQL usa **rejectUnauthorized: false** no caminho atual; não afirmar verificação rigorosa de certificado.
-4. Swagger é criado em desenvolvimento ou se SWAGGER_USER existir. Basic Auth exige também senha e middleware disponível: não usar configuração parcial em produção.
-5. Validação global beneficia classes DTO; não torna automaticamente todo corpo inline validado.
-6. Sockets abertos, presença/entrega do chat, lotação de eventos e mídias ainda têm pendências.
-7. Upload comum pode sumir em restart/redeploy. Identidade privada é armazenamento separado.
-8. Logs, RLS/storage, papéis do banco, dependências, backups e restore não foram auditados remotamente nesta revisão.
-9. API usa conexão privilegiada: RLS não substitui autorização no backend. Migration de endurecimento afeta o schema public; avaliar impacto em banco compartilhado e preferir base dedicada.
-10. CORS não substitui autenticação contra clientes externos. Heurísticas/calorias/GPS não são certificações clínicas ou antifraude.
+As correções de novembro estão incorporadas ao código: JavaScript inline e atributos de evento bloqueados na página principal; scripts externalizados no pós-build; CSS dinâmico autorizado por hashes específicos/CSSOM; fontes e mapas adaptados; imagens limitadas a origens explícitas; headers dos dois projetos Vercel sincronizados. A API instala Helmet/CSP/headers antes do parser e aplica HSTS de um ano em produção.
 
-**Observação de configuração:** o CSP do vercel.json da raiz não lista o host FOSSGIS de roteamento em connect-src. **Se essa configuração estiver aplicada**, a chamada poderá ser bloqueada. Conferir item 32/42; esta revisão não alterou o header nem verificou o deploy ativo.
+O documento separado **/google-signin.html** permite CSS inline exigido pelo fornecedor e carrega o script oficial do Google. Essa exceção é restrita ao iframe do botão; JavaScript inline permanece bloqueado. Não descrever o documento principal como se ainda usasse a CSP permissiva de setembro. A origem de roteamento **routing.openstreetmap.de** está incluída em connect-src.
 
-Esta é avaliação técnica, não parecer jurídico/conformidade. Compartilhar no TCC somente dados fictícios e estrutura, sem informações pessoais.
+CI inclui typecheck/testes dos dois projetos, consistência das políticas, export web e regressões de login/mapa/perfis sob CSP com dados fictícios. Os [registros de segurança](SEGURANCA_WEB_20261109.md) mantêm resultados e limites datados da avaliação externa.
+
+### Limites técnicos e operacionais
+
+1. Tokens web usam localStorage; migrar refresh para cookie HttpOnly/CSRF é evolução. Sessões HTTP são revogáveis; desconectar imediatamente todos os sockets já abertos requer unificação adicional.
+2. O caminho atual de TLS PostgreSQL usa rejectUnauthorized: false. Verificação de certificado e proteção contra configuração parcial do Swagger são melhorias de operação.
+3. DTOs de classe recebem whitelist/validação global; isso não equivale a validar automaticamente todo corpo inline. API privilegiada e RLS têm responsabilidades diferentes.
+4. Chat tem persistência/presença/retentativa local; entrega exatamente uma vez não é garantida. Eventos verificam capacidade no fluxo comum, sem reserva atômica para inscrições simultâneas.
+5. Parte das mídias comuns usa disco efêmero. Identidade utiliza storage privado separado. Recuperação PWA depende do armazenamento local disponível.
+6. GPS, calorias, sugestões e plausibilidade são estimativas/regras do produto. Captura contínua com navegador suspenso e prova antifraude do exercício não são garantidas.
+7. Escalabilidade multiprocesso, restauração de backup, auditorias independentes e scans posteriores precisam de evidência própria. Os scans históricos não certificam toda a aplicação autenticada.
+
+Esses limites delimitam o comportamento entregue e orientam [melhorias](MELHORIAS_FUTURAS.md). Usar dados fictícios nos materiais acadêmicos.
 
 <a id="execucao-local"></a>
 
@@ -458,7 +429,7 @@ Fontes: [backend/.env.example](backend/.env.example), [mobile/.env.production.ex
 | Backend | RESEND_API_KEY, EMAIL_FROM, RESEND_TIMEOUT_MS | Email HTTPS; timeout padrão 8 s |
 | Backend | SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS, SMTP_TIMEOUT_MS | Alternativa dependente de conectividade |
 | Backend | SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_KYC_BUCKET | Storage de identidade; role jamais no frontend |
-| Backend | GOOGLE_CLIENT_ID, GOOGLE_CLIENT_IDS | Validação opcional Google, sem garantia de botão integrado |
+| Backend | GOOGLE_CLIENT_ID, GOOGLE_CLIENT_IDS | Audiências aceitas na validação do login Google web integrado |
 | Backend | SWAGGER_USER, SWAGGER_PASS | Configurar juntos ou manter documentação desativada em produção |
 | Backend | SENTRY_DSN, SENTRY_RELEASE, RENDER_GIT_COMMIT | Telemetria/release; não prova monitoramento ativo |
 | Backend | REMINDERS_DISABLED | Desativa lembretes; a purga automática de contas foi retirada |
@@ -466,6 +437,7 @@ Fontes: [backend/.env.example](backend/.env.example), [mobile/.env.production.ex
 | Legado | SUBSCRIPTION_DEMO | Não oferece cobrança com módulo desmontado |
 | Público | EXPO_PUBLIC_API_URL | Base da API com/sem /api; injetada no build |
 | Público | EXPO_PUBLIC_WEB_URL | Base pública dos links |
+| Público | EXPO_PUBLIC_GOOGLE_CLIENT_ID | Client ID público OAuth que habilita o botão Google web no build |
 | Público | EXPO_PUBLIC_CARTO_API_KEY | Chave de basemap visível; restrições conforme provedor |
 
 **EXPO_PUBLIC_ é público no bundle.** Nunca usar para JWT_SECRET, senha, CPF_HASH_SALT, service role ou segredo de email. Variáveis de build exigem rebuild.
@@ -481,7 +453,7 @@ Não enviar .env, dumps reais, tokens, URLs assinadas, documentos ou conta ADM a
 1. Conferir ambiente/backup recuperável; ensaiar migrations em cópia isolada.
 2. Manter NODE_ENV=production e DB_SYNCHRONIZE=false.
 3. Publicar backend: bootstrap executa migrations pendentes com migrationsRun.
-4. Conferir logs/tabela de migrations/endpoints. Última migration funcional: **1789000000000-CompleteRedTopics.ts**.
+4. Conferir logs/tabela de migrations/endpoints. Última migration listada: **1790553600000-RetainInactiveAccountsAndLikeDecisions.ts**; a anterior de Google é **1789800000000-AddGoogleSubject.ts**.
 5. Verificar/configurar storage e ADM pelos SQLs oficiais se necessário.
 6. Publicar frontend depois do backend/migrations e validar.
 
@@ -500,7 +472,7 @@ Não existe migration inicial completa para construir todas as tabelas somente p
 7. Criar contas de teste; cadastrar/promover ADM separadamente.
 8. Publicar frontend e executar aceite.
 
-Migration inicial reproduzível e ensaio completo de instalação nova continuam no item 42. Criação de schema não é restauração de backup.
+Migration inicial reproduzível e ensaio completo de instalação nova são evoluções de operação. Criação de schema não é restauração de backup.
 
 ### 14.3 Publicação
 
@@ -510,13 +482,12 @@ Frontend:
 
 ```bash
 cd mobile
-npx expo export --platform web --output-dir dist
-node scripts/postbuild.js
+npm run build:web
 ```
 
-Confirmar qual vercel.json é aplicado, CSP, deep links e assets. Postbuild pode apenas avisar em falha: conferir artefatos, não só saída de sucesso.
+O comando verifica a consistência das políticas, exporta o Expo Web e executa o pós-build, que externaliza scripts e verifica compatibilidade do HTML com CSP. Conferir os artefatos, headers, deep links e assets do deploy.
 
-**Commit/push não comprovam deploy.** Conferir versões, migrations, cache e logs. O lote funcional anteriormente documentado como “sem commit/push” entrou no commit 70e1519; houve ajuste de créditos em ba0ea43. A confirmação remota de deploy continua separada.
+**Commit/push não comprovam deploy.** Conferir versões, migrations, cache e logs a cada release. A confirmação de funcionamento em uso recebida em 26/11/2026 está registrada como evidência do responsável, sem atribuir à revisão documental uma nova implantação ou teste remoto.
 
 ### 14.4 Recuperação
 
@@ -550,34 +521,24 @@ npm run typecheck
 npm test -- --runInBand
 ```
 
-Backend: **npm run build**. Web: Expo export + postbuild. CI executa typecheck/testes dos dois projetos, não build nativo, E2E, pentest, restore ou GPS físico.
+Backend: npm run build. Web: npm run build:web, seguido das regressões correspondentes à mudança. CI inclui a regressão web de segurança e perfis além dos testes/tipos.
 
-**Reexecução em 11/09/2026, durante esta revisão:** 77 testes backend em 18 suítes e 52 testes frontend em 15 suítes aprovados (**129 testes**). O frontend emitiu aviso de depreciação de configuração do ts-jest, sem falha de testes. Builds/typechecks citados no plano pertencem à rodada funcional anterior e não foram repetidos nesta alteração exclusivamente documental. Quantidade de testes não é porcentagem de cobertura nem motivo para promover todos os amarelos.
+Os [resultados de 26/11/2026](docs/VALIDACAO_DOCUMENTAL_2026-11-26.md) distinguem árvore local, testes automatizados, revisão estática e relato de uso. A contagem de testes não representa porcentagem de cobertura ou quantidade de funcionalidades.
 
-Verificação documental: 15 arquivos revisados/criados, 292 links internos conferidos sem destinos/âncoras ausentes, blocos de código balanceados, 42 linhas de acompanhamento com as contagens por cor preservadas e `git diff --check` aprovado. Não foram verificados links externos, deploy, banco remoto ou layout em aparelho nesta rodada.
+Scripts check-gamification.cjs e check-red-topics.cjs em backend/scripts usam PGlite com banco descartável isolado. Não equivalem a carga multiprocesso em PostgreSQL ou acesso ao Supabase real.
 
-Scripts **check-gamification.cjs** e **check-red-topics.cjs** em backend/scripts usam PGlite fornecido externamente, fora das dependências do app, com banco descartável isolado. Verificam regras/migrations em escopo controlado, não concorrência multiprocesso ou Supabase real. Não direcionar scripts descartáveis a dados reais.
+### Regressão contínua
 
-### Primeiro lote manual
+Registrar versão/data, ambiente, dispositivo/navegador, contas fictícias, passos, esperado e observado. Os roteiros de missões, XP, desafios, relações, estatísticas, identidade, GPS e live permanecem úteis para futuras releases; não constituem uma lista de funcionalidades ainda não implementadas.
 
-Prioridade: **26, 27, 30, 35 e 38**. Depois **1/23** em ambiente privado e **9/12/28/29/31/32** em campo.
-
-Registrar commit, versões, migrations, data, aparelho/navegador, contas fictícias, passos, esperado, observado, evidência e resultado.
-
-- Missões: contas distintas, renovação, esporte e progresso após atividade.
-- XP: reenvio sem duplicação, teto, nível e duas sessões.
-- Desafios: convite/aceite, atividade elegível, duas conclusões e expiração.
-- Relações: seguir/desfazer, interesse, match e bloqueio.
-- Stats: conta vazia, academia/corrida/ciclismo, histórico longo e fim de mês.
-- Identidade: indisponibilidade sem storage, ADM/não ADM, remoção e selo.
-- GPS/live: permissão negada, atraso, rede instável, pausa, fim, token revogado e observador.
+Requisitos e limites estão na [matriz](IMPLEMENTACOES_REQUISITOS.md). Backlog de ampliação em [melhorias futuras](MELHORIAS_FUTURAS.md).
 
 <a id="manutencao"></a>
 
 ## 16. Manutenção documental
 
-Ao mudar função, revisar plano dos 42, seção funcional, inventários e testes. Manter README curto. Guias antigos de deploy/autenticação/design encaminham para cá.
+Ao alterar comportamento, atualizar matriz de requisitos, acompanhamento dos 42 tópicos, melhorias, inventários e testes pertinentes. O README resume o estado vigente. Referências de configuração/deploy apontam para este documento.
 
-Esta revisão substitui promessas antigas por estado real, atualiza stack/Expo/métricas, diferencia legado/navegação/schema, consolida regras/limites e acrescenta apoio ao TCC. Não alterou funcionalidades ou produção.
+A revisão de 26/11/2026 atualiza o estado funcional, incorpora entregas de setembro a novembro e separa melhorias do escopo em uso. O histórico anterior está identificado em documentacao-tcc/historico. O relato de uso do responsável, testes e limites técnicos têm origem explícita.
 
-Para o TCC, não afirmar versões nativas publicadas, IA generativa, segurança total, gratuidade ilimitada ou conclusão de amarelos sem evidência. Datas do burndown não podem ser inventadas a partir das cores do plano.
+Para o TCC, usar docs/RESUMO_PARA_TCC.md e docs/GUIA_TCC.md. Manter os IDs RF01–RF40 do artigo e conciliá-los com os identificadores RF-SYNC desta documentação. Datas do burndown devem vir de registros reais.

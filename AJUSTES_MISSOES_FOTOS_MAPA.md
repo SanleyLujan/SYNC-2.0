@@ -1,5 +1,8 @@
 # Missões diárias, fotos do perfil e entrada do mapa
 
+> **Registro de implementação anterior.** Contextualizado em 26/11/2026: missões, galeria e mapa estão no escopo implementado e em uso. Os passos de publicação/teste abaixo pertencem à entrega original e servem como regressão; a situação vigente está em [requisitos](IMPLEMENTACOES_REQUISITOS.md).
+
+
 ## O que muda
 
 - Missões: catálogo pré-cadastrado com rotação por conta e dia, sem repetir o mesmo objetivo em dias consecutivos quando as modalidades permanecem iguais. A renovação ocorre à meia-noite de Brasília, sem apagar o XP acumulado.

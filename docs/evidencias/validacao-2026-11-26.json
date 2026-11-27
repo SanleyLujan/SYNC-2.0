@@ -1,0 +1,41 @@
+{
+  "revision": "2026-11-26",
+  "timezone": "America/Sao_Paulo",
+  "inspectedHead": "890e8676f49061c2ebd009631260feb81a164c3a",
+  "basis": "Código e árvore local revisada; funcionamento prático confirmado pelo responsável em 26/11/2026.",
+  "testScope": "Árvore local incluindo alterações de código preexistentes, não selecionadas para o commit documental.",
+  "backend": {
+    "command": "node node_modules/jest/bin/jest.js --runInBand --testTimeout=30000",
+    "passed": 152,
+    "suites": 27,
+    "failed": 0,
+    "success": true,
+    "reportSha256": "8a8b5136f1e84d75505b7720ad759b8b07a11ff7aa8f80edb3879eb7d2a9cadc"
+  },
+  "mobile": {
+    "command": "node node_modules/jest/bin/jest.js --runInBand",
+    "passed": 98,
+    "suites": 26,
+    "failed": 0,
+    "success": true,
+    "reportSha256": "19136424540cd2630771396ae97557fac4f2b8630e9614ef0e7b1bc661c463f8"
+  },
+  "backendTypecheck": {
+    "command": "node node_modules/typescript/bin/tsc --noEmit",
+    "exitCode": 0
+  },
+  "mobileTypecheck": {
+    "command": "node node_modules/typescript/bin/tsc --noEmit",
+    "exitCode": 0
+  },
+  "securityPolicies": {
+    "command": "node scripts/sync-security-config.cjs --check",
+    "exitCode": 0
+  },
+  "noNewProductionOrExternalScan": true,
+  "preservedLocalCode": [
+    "backend/src/matching/matching.service.ts",
+    "backend/src/matching/matching.service.spec.ts",
+    "backend/src/users/users.service.purge.spec.ts"
+  ]
+}

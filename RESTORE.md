@@ -8,4 +8,4 @@ estão centralizados em:
 - [Operação e recuperação](./DOCUMENTACAO.md#operacao-e-recuperacao)
 - [Documentação técnica e operacional](./DOCUMENTACAO.md)
 
-**Última revisão:** 11/09/2026
+**Última revisão:** 26/11/2026

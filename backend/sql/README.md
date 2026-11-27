@@ -1,8 +1,10 @@
 # Preparação do Supabase
 
-**Revisão documental:** 11/09/2026.
+**Revisão documental:** 26/11/2026.
 
 Estes arquivos fazem parte da configuração oficial do Sync. Ver [operação e instalação](../../DOCUMENTACAO.md#operacao-e-recuperacao). Não contêm credenciais reais.
+
+O app atual tem identidade/administração, curtidas e retenção implementados. Os procedimentos abaixo configuram instalações e atualizações; não indicam recursos ainda não implementados. O inventário vigente contém 18 migrations, terminando em `1790553600000-RetainInactiveAccountsAndLikeDecisions.ts`, precedida pela migration de Google `1789800000000-AddGoogleSubject.ts`.
 
 ## Atualização de 28/09/2026 — curtidas e contas inativas
 

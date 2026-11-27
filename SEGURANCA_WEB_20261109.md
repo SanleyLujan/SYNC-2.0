@@ -1,5 +1,8 @@
 # Correções da avaliação de segurança web — 09/11/2026
 
+> **Registro histórico de segurança — novembro de 2026.** Em 26/11/2026, a documentação funcional foi reconciliada em [requisitos](IMPLEMENTACOES_REQUISITOS.md), [documentação principal](DOCUMENTACAO.md#seguranca) e [melhorias](MELHORIAS_FUTURAS.md). Expressões como “pendente” e “depende do deploy” abaixo descrevem as rodadas datadas deste relatório; não são a classificação funcional vigente. As evidências de scans/testes originais foram preservadas, sem nova varredura nesta revisão.
+
+
 Este é o registro histórico dos testes realizados em 09/11/2026. Naquela etapa,
 as alterações permaneceram locais, sem commit ou push. Em 16/11/2026 foi preparada
 a entrega ao Git, acompanhada de `TCC_ATUALIZACAO_SEGURANCA_WEB.md`.

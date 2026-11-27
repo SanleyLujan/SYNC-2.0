@@ -1,5 +1,8 @@
 # Ativar verificação de identidade por documentos
 
+**Revisão:** 26/11/2026. Verificação manual e painel administrativo implementados e em uso no escopo atual, conforme confirmação do responsável. Este guia descreve configuração e regressão; consultar [requisitos](IMPLEMENTACOES_REQUISITOS.md) e [operação](DOCUMENTACAO.md#operacao-e-recuperacao).
+
+
 ## Configuração de produção (manual)
 
 1. No projeto correto do **Supabase**, abra **Storage → New bucket**. Nome: `identity-verification`. **Public bucket deve ficar desligado**. Se já existe, confira que é privado. Não use bucket público para documentos.
@@ -32,4 +35,4 @@
 
 Os diagnósticos detalhados são restritos ao admin e nunca retornam chaves. Usuários comuns recebem apenas a informação de indisponibilidade. Uma falha da fila não é apresentada como "nenhum pedido".
 
-A configuração real de produção e o teste completo em Render/Supabase dependem dos passos acima. A inspeção local não confirma qual desses problemas existe atualmente no servidor.
+Em instalação nova, seguir os passos acima. Os diagnósticos descrevem possíveis falhas de configuração, sem afirmar que estejam ocorrendo no ambiente em uso. Esta revisão não acessou documentos nem o storage de produção.

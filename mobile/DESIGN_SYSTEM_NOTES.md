@@ -8,4 +8,4 @@ centralizados em:
 - [Design system](../DOCUMENTACAO.md#design-system)
 - [Documentação técnica e operacional](../DOCUMENTACAO.md)
 
-**Última revisão:** 11/09/2026
+**Última revisão:** 26/11/2026
