@@ -378,11 +378,11 @@ export default function MyProfileScreen({ navigation }: Props) {
         <View style={[styles.profileGoalCard, { backgroundColor: theme.surface, borderColor: theme.border, shadowColor: theme.primary }]}>
           <View style={styles.profileGoalSide}>
             <View style={[styles.profileGoalIcon, { backgroundColor: theme.primarySoft }]}>
-              <Ionicons name="water" size={24} color={theme.primary} />
+              <Ionicons name="water" size={20} color={theme.primary} />
             </View>
-            <View>
+            <View style={styles.profileGoalStreakText}>
               <Text style={[styles.profileGoalValue, { color: theme.textPrimary }]}>{stats.currentStreak}</Text>
-              <Text style={[styles.profileGoalLabel, { color: theme.textPrimary }]}>dias consecutivos</Text>
+              <Text style={[styles.profileGoalLabel, styles.profileGoalStreakLabel, { color: theme.textPrimary }]}>dias consecutivos</Text>
               <Text style={[styles.profileGoalHint, { color: theme.textSecondary }]}>
                 {stats.currentStreak > 0 ? `Melhor: ${stats.bestStreak} dias` : 'Sem sequencia ainda'}
               </Text>
@@ -757,15 +757,21 @@ const styles = StyleSheet.create({
     elevation: 4,
   },
   profileGoalSide: {
-    flex: 1,
+    flex: 1.2,
+    minWidth: 0,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.md,
+    gap: spacing.sm,
+  },
+  profileGoalStreakText: {
+    flex: 1,
+    minWidth: 0,
   },
   profileGoalIcon: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
+    width: 32,
+    height: 32,
+    flexShrink: 0,
+    borderRadius: 16,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -778,17 +784,22 @@ const styles = StyleSheet.create({
     fontSize: fontSize.sm,
     fontWeight: '800',
   },
+  profileGoalStreakLabel: {
+    fontSize: fontSize.xs,
+  },
   profileGoalHint: {
     fontSize: fontSize.xs,
+    lineHeight: 16,
     marginTop: 2,
   },
   profileGoalDivider: {
     width: 1,
     height: 62,
-    marginHorizontal: spacing.md,
+    marginHorizontal: spacing.sm,
   },
   profileGoalMeta: {
-    flex: 0.82,
+    flex: 0.8,
+    minWidth: 0,
   },
   profileProgressTrack: {
     height: 6,
