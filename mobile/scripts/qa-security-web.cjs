@@ -108,6 +108,15 @@ async function verify(browser, width, mode) {
     assert(mapStyles >= 8);
     await page.screenshot({ path: path.join(output, `${mode}-${width}-map.png`) });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+    // Real image loads enforce CSP; routing serves synthetic files, never KYC data.
+    const identityImages = await page.evaluate(async () => Promise.all(['selfie', 'front', 'back'].map(slot => new Promise(resolve => {
+      const image = new Image();
+      image.onload = () => { image.remove(); resolve({ slot, loaded: image.naturalWidth > 0 }); };
+      image.onerror = () => { image.remove(); resolve({ slot, loaded: false }); };
+      image.src = `https://aaxyfqpyjkwvbstytjfa.supabase.co/storage/v1/object/sign/identity-verification/kyc/synthetic/${slot}.jpg?token=synthetic`;
+      document.body.appendChild(image);
+    }))));
+    assert(identityImages.every(image => image.loaded), `Private identity images must load: ${JSON.stringify(identityImages)}`);
     assert.deepEqual(errors, []);
     assert.deepEqual(await page.evaluate(() => window.__securityViolations), []);
     // Inject real DOM elements. DevTools evaluation alone bypasses script CSP.
@@ -116,13 +125,14 @@ async function verify(browser, width, mode) {
       const style = document.createElement('style'); style.textContent = 'body{--csp-injected:blocked}'; document.head.appendChild(style);
       const el = document.createElement('button'); el.setAttribute('onclick', 'window.__handlerExecuted=true'); el.setAttribute('style', 'color:red'); document.body.appendChild(el); el.click();
       const image = new Image(); image.src = 'https://untrusted.example/security.png'; document.body.appendChild(image);
+      const otherProject = new Image(); otherProject.src = 'https://untrusted-project.supabase.co/storage/v1/object/sign/identity-verification/selfie.jpg?token=synthetic'; document.body.appendChild(otherProject);
     });
-    await page.waitForFunction(() => window.__securityViolations.length >= 5);
+    await page.waitForFunction(() => window.__securityViolations.some(e => e.directive === 'img-src' && e.blocked.startsWith('https://untrusted-project.supabase.co')));
     const denied = await page.evaluate(() => ({ script: window.__inlineExecuted, handler: window.__handlerExecuted, directives: window.__securityViolations.map(e => e.directive) }));
     assert(!denied.script && !denied.handler);
     for (const directive of ['script-src-elem', 'script-src-attr', 'style-src-elem', 'style-src-attr', 'img-src']) assert(denied.directives.includes(directive));
-    checks.push({ mode, width, status: 'PASS', google, login: width === 1440 ? 'Google bridge + synthetic API' : 'email + synthetic API', map: 'real Leaflet with synthetic tiles and React marker', negativeCspChecks: 5, spoofedGoogleMessage: 'rejected' });
-    console.log(`PASS ${mode} ${width}: login, feed, fonts, map and 5 CSP blocks`);
+    checks.push({ mode, width, status: 'PASS', google, login: width === 1440 ? 'Google bridge + synthetic API' : 'email + synthetic API', map: 'real Leaflet with synthetic tiles and React marker', identityImages: 'selfie, front and back loaded from the allowed project', negativeCspChecks: 6, spoofedGoogleMessage: 'rejected' });
+    console.log(`PASS ${mode} ${width}: login, feed, fonts, map, identity images and 6 CSP blocks`);
   } catch (error) {
     await page.screenshot({ path: path.join(output, `${mode}-${width}-failure.png`) }).catch(() => {});
     console.error('Page text:', (await page.locator('body').innerText()).slice(-1500));

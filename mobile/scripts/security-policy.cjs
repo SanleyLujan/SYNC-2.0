@@ -9,6 +9,8 @@ const imageSource = readFileSync(resolve(__dirname, '../node_modules/expo-image/
 const imageCss = imageSource.match(/^const style = `([\s\S]*?)`;/)?.[1];
 if (!imageCss || imageCss.includes('${')) throw new Error('Review the Expo Image CSP stylesheet hash');
 const imageHash = `'sha256-${createHash('sha256').update(imageCss).digest('base64')}'`;
+// Signed identity images load directly from this Supabase project.
+const IDENTITY_IMAGE_ORIGIN = 'https://aaxyfqpyjkwvbstytjfa.supabase.co';
 const csp = [
   "default-src 'self'", "base-uri 'self'", "object-src 'none'", "frame-ancestors 'none'",
   "frame-src 'self'", "form-action 'self'",
@@ -18,7 +20,7 @@ const csp = [
   // The hash authorizes only empty text, never arbitrary inline CSS.
   `style-src 'self' ${EMPTY_STYLE_HASH} ${imageHash} https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css`,
   "style-src-attr 'none'",
-  "img-src 'self' data: blob: https://images.unsplash.com https://lh3.googleusercontent.com https://lh4.googleusercontent.com https://lh5.googleusercontent.com https://lh6.googleusercontent.com https://sync-backend-o2zc.onrender.com https://*.basemaps.cartocdn.com https://*.tile.openstreetmap.org https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/images/",
+  `img-src 'self' data: blob: https://images.unsplash.com https://lh3.googleusercontent.com https://lh4.googleusercontent.com https://lh5.googleusercontent.com https://lh6.googleusercontent.com https://sync-backend-o2zc.onrender.com ${IDENTITY_IMAGE_ORIGIN} https://*.basemaps.cartocdn.com https://*.tile.openstreetmap.org https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/images/`,
   "font-src 'self' data:",
   "connect-src 'self' https://sync-backend-o2zc.onrender.com wss://sync-backend-o2zc.onrender.com https://api.open-meteo.com https://air-quality-api.open-meteo.com https://api.sunrise-sunset.org https://nominatim.openstreetmap.org https://routing.openstreetmap.de https://api.quotable.io https://ipapi.co https://exp.host",
   "worker-src 'self' blob:", "upgrade-insecure-requests",
