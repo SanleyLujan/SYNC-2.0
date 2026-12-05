@@ -257,7 +257,7 @@ export default function MyProfileScreen({ navigation }: Props) {
     },
     {
       icon: 'notifications-outline' as const,
-      label: 'Notificacoes',
+      label: 'Notificações',
       subtitle: 'Matches, mensagens e eventos',
       onPress: () => navigation.navigate('Notifications'),
       color: theme.blue,
@@ -271,8 +271,8 @@ export default function MyProfileScreen({ navigation }: Props) {
     },
     {
       icon: 'settings-outline' as const,
-      label: 'Configuracoes',
-      subtitle: 'Privacidade, notificacoes, conta',
+      label: 'Configurações',
+      subtitle: 'Privacidade, notificações, conta',
       onPress: () => navigation.navigate('Settings'),
       color: theme.textSecondary,
     },

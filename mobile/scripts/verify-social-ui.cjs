@@ -130,7 +130,7 @@ async function verify(browser, mode) {
 
   // Switching themes in the UI must update browser chrome without a reload.
   await tab('Perfil').click();
-  await page.getByText('Configuracoes', { exact: true }).click();
+  await page.getByText('Configurações', { exact: true }).click();
   await page.getByText(mode === 'light' ? 'Modo escuro' : 'Modo claro', { exact: true }).click();
   await page.waitForFunction(expected => document.querySelector('meta[name="theme-color"]').content === expected, mode === 'light' ? '#030914' : '#F7F8FB');
   await tab('Perfil').click();
